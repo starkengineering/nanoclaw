@@ -289,7 +289,7 @@ async function handleSenderApprovalResponse(payload: ResponsePayload): Promise<R
   // (e.g. Teams "29:xxx") already include a colon — mirror resolveOrCreateUser
   // logic and only prefix when the raw id has no colon.
   const clickerId = payload.userId
-    ? payload.userId.includes(':')
+    ? payload.userId.startsWith(`${payload.channelType}:`)
       ? payload.userId
       : `${payload.channelType}:${payload.userId}`
     : null;
@@ -573,7 +573,7 @@ async function handleChannelApprovalResponse(payload: ResponsePayload): Promise<
   // Click authorization is the guard's channels.register decision (./guard.ts):
   // the delivered approver, or an admin of the pending row's anchor agent group.
   const clickerId = payload.userId
-    ? payload.userId.includes(':')
+    ? payload.userId.startsWith(`${payload.channelType}:`)
       ? payload.userId
       : `${payload.channelType}:${payload.userId}`
     : null;

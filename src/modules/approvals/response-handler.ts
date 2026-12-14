@@ -125,7 +125,9 @@ async function handleRegisteredApproval(
 
 export function namespacedUserId(payload: ResponsePayload): string | null {
   if (!payload.userId) return null;
-  return payload.userId.includes(':') ? payload.userId : `${payload.channelType}:${payload.userId}`;
+  return payload.userId.startsWith(`${payload.channelType}:`)
+    ? payload.userId
+    : `${payload.channelType}:${payload.userId}`;
 }
 
 export async function isAuthorizedApprovalClick(approval: PendingApproval, payload: ResponsePayload): Promise<boolean> {
