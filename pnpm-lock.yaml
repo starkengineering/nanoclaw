@@ -18,8 +18,8 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0
       '@nanoco/nanoclaw-dashboard':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.1/nanoco-nanoclaw-dashboard-0.3.0-stark.1.tgz
+        version: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.1/nanoco-nanoclaw-dashboard-0.3.0-stark.1.tgz
       '@onecli-sh/sdk':
         specifier: 2.2.1
         version: 2.2.1
@@ -358,8 +358,9 @@ packages:
     resolution: {integrity: sha512-eXTSP40ycTlmT3OEGkTrtFXR6g5L2jBszVXGYFpiV6F2eVVwTuL0iCiA81j7XdEM1FhpN7lmmgVs0cpYkkK2og==}
     engines: {node: '>=22.12.0'}
 
-  '@nanoco/nanoclaw-dashboard@0.3.0':
-    resolution: {integrity: sha512-AT1sLe/PxtSMytMqXOH5xeoFw9gyYpEhXC4XIA4/940Fmw45FWAJfdQzyVRi9JZKhb2b6Qr6nqVfQRgAB3LoaA==}
+  '@nanoco/nanoclaw-dashboard@https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.1/nanoco-nanoclaw-dashboard-0.3.0-stark.1.tgz':
+    resolution: {integrity: sha512-m7kkLiBQw8sec4BMG2C+J641G+mtJ/LPLX49oLt5N6wTTxe9xqhNU+/0RZoW8+uMm0ldPWzLCus9w9yLy+52bg==, tarball: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.1/nanoco-nanoclaw-dashboard-0.3.0-stark.1.tgz}
+    version: 0.3.0-stark.1
     hasBin: true
 
   '@onecli-sh/sdk@2.2.1':
@@ -736,6 +737,10 @@ packages:
   cron-parser@5.5.0:
     resolution: {integrity: sha512-oML4lKUXxizYswqmxuOCpgFS8BNUJpIu6k/2HVHyaL8Ynnf3wdf9tkns0yRdJLSIjkJ+b0DXHMZEHGpMwjnPww==}
     engines: {node: '>=18'}
+
+  cronstrue@3.67.0:
+    resolution: {integrity: sha512-CiIfTGC0/MZTw8HRg7sKcsCcm8ao06Q3sAWJv+gPDygS2QTFpU5GQytm+mEzLNENuq686yOhi1IP1uaH275LpQ==}
+    hasBin: true
 
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
@@ -2121,7 +2126,9 @@ snapshots:
       - debug
       - supports-color
 
-  '@nanoco/nanoclaw-dashboard@0.3.0': {}
+  '@nanoco/nanoclaw-dashboard@https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.1/nanoco-nanoclaw-dashboard-0.3.0-stark.1.tgz':
+    dependencies:
+      cronstrue: 3.67.0
 
   '@onecli-sh/sdk@2.2.1': {}
 
@@ -2465,6 +2472,8 @@ snapshots:
   cron-parser@5.5.0:
     dependencies:
       luxon: 3.7.2
+
+  cronstrue@3.67.0: {}
 
   cross-spawn@7.0.6:
     dependencies:

@@ -29,7 +29,8 @@ vi.mock('./env.js', () => ({ readEnvFile: () => ({}) }));
 const TEST_DIR = '/tmp/nanoclaw-test-dashboard';
 
 import { initTestDb, closeDb, runMigrations, createAgentGroup } from './db/index.js';
-import { startDashboard, stopDashboardPusher } from './dashboard-pusher.js';
+import { startDashboard, stopDashboardPusher, dashboardCommand, DASHBOARD_COMMANDS } from './dashboard-pusher.js';
+import { startDashboard as startServerMock } from '@nanoco/nanoclaw-dashboard';
 
 function now(): string {
   return new Date().toISOString();
@@ -270,5 +271,56 @@ describe('add-dashboard integration point (startDashboard)', () => {
 
     expect(dash.posts).toHaveLength(0);
     await dash.close();
+  });
+});
+
+describe('dashboard task commands (Stark fork)', () => {
+  beforeEach(async () => {
+    if (fs.existsSync(TEST_DIR)) fs.rmSync(TEST_DIR, { recursive: true });
+    const db = await initTestDb();
+    await runMigrations(db);
+  });
+
+  afterEach(async () => {
+    stopDashboardPusher();
+    await closeDb();
+    delete process.env.DASHBOARD_SECRET;
+    delete process.env.DASHBOARD_PORT;
+    if (fs.existsSync(TEST_DIR)) fs.rmSync(TEST_DIR, { recursive: true });
+  });
+
+  it('hands the dashboard the command hook and the host version', async () => {
+    const dash = await startFakeDashboard();
+    process.env.DASHBOARD_SECRET = 'test-secret';
+    process.env.DASHBOARD_PORT = String(dash.port);
+
+    await startDashboard();
+
+    expect(startServerMock).toHaveBeenCalledWith(
+      expect.objectContaining({ command: dashboardCommand, hostVersion: expect.stringMatching(/^NanoClaw /) }),
+    );
+    await dash.close();
+  });
+
+  it('allows only the task commands the Tasks page needs', () => {
+    expect([...DASHBOARD_COMMANDS].sort()).toEqual([
+      'tasks-get',
+      'tasks-list',
+      'tasks-pause',
+      'tasks-resume',
+      'tasks-run',
+    ]);
+  });
+
+  it('refuses any other command before it reaches ncl', async () => {
+    await expect(dashboardCommand('groups-delete', { id: 'ag-1' })).rejects.toThrow('dashboard command not allowed');
+  });
+
+  it('runs tasks-list through ncl dispatch as the host', async () => {
+    await expect(dashboardCommand('tasks-list', {})).resolves.toEqual([]);
+  });
+
+  it("passes ncl's error back for a task that does not exist", async () => {
+    await expect(dashboardCommand('tasks-pause', { id: 'no-such-task' })).rejects.toThrow();
   });
 });

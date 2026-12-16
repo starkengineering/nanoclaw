@@ -2,6 +2,7 @@
  * Dashboard pusher — collects NanoClaw state and POSTs a JSON
  * snapshot to the dashboard's /api/ingest endpoint every interval.
  */
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import http from 'http';
@@ -74,8 +75,53 @@ export async function startDashboard(): Promise<void> {
     return;
   }
   const { startDashboard: startServer } = await import('@nanoco/nanoclaw-dashboard');
-  startServer({ port, secret });
+  startServer({ port, secret, command: dashboardCommand, hostVersion: hostVersion() });
   startDashboardPusher({ port, secret, intervalMs: 60000 });
+}
+
+/**
+ * The ncl commands the dashboard's Tasks page may run (Stark fork). Anything
+ * else is refused before it reaches ncl.
+ */
+export const DASHBOARD_COMMANDS: ReadonlySet<string> = new Set([
+  'tasks-list',
+  'tasks-get',
+  'tasks-pause',
+  'tasks-resume',
+  'tasks-run',
+]);
+
+/**
+ * Runs an allowlisted ncl command for the dashboard, in-process and as the
+ * host, through the same dispatch as `ncl` itself, so the Tasks page gets
+ * ncl's own validation, locking and output. Throws with ncl's message on
+ * failure; the dashboard shows it.
+ */
+export async function dashboardCommand(name: string, args: Record<string, unknown>): Promise<unknown> {
+  if (!DASHBOARD_COMMANDS.has(name)) throw new Error(`dashboard command not allowed: ${name}`);
+  await import('./cli/commands/index.js'); // registers every ncl resource
+  const { dispatch } = await import('./cli/dispatch.js');
+  if (name !== 'tasks-list' && name !== 'tasks-get') log.info('Dashboard task command', { command: name, id: args.id });
+  const res = await dispatch({ id: `dashboard-${Date.now()}`, command: name, args }, { caller: 'host' });
+  if (!res.ok) throw new Error(res.error.message);
+  return res.data;
+}
+
+/** "NanoClaw <version> (<commit>)" for the dashboard sidebar; the commit is left out when git is unavailable. */
+function hostVersion(): string {
+  let version = '?';
+  try {
+    version = (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf-8')) as { version: string })
+      .version;
+  } catch {
+    /* keep '?' */
+  }
+  try {
+    const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf-8', stdio: 'pipe' }).trim();
+    return `NanoClaw ${version} (${commit})`;
+  } catch {
+    return `NanoClaw ${version}`;
+  }
 }
 
 /** Fire-and-forget POST to the dashboard. */
