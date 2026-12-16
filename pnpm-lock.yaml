@@ -17,6 +17,9 @@ importers:
       '@clack/prompts':
         specifier: ^1.2.0
         version: 1.2.0
+      '@nanoco/nanoclaw-dashboard':
+        specifier: ^0.3.0
+        version: 0.3.0
       '@onecli-sh/sdk':
         specifier: 2.2.1
         version: 2.2.1
@@ -354,6 +357,10 @@ packages:
   '@microsoft/teams.graph@2.2.2':
     resolution: {integrity: sha512-eXTSP40ycTlmT3OEGkTrtFXR6g5L2jBszVXGYFpiV6F2eVVwTuL0iCiA81j7XdEM1FhpN7lmmgVs0cpYkkK2og==}
     engines: {node: '>=22.12.0'}
+
+  '@nanoco/nanoclaw-dashboard@0.3.0':
+    resolution: {integrity: sha512-AT1sLe/PxtSMytMqXOH5xeoFw9gyYpEhXC4XIA4/940Fmw45FWAJfdQzyVRi9JZKhb2b6Qr6nqVfQRgAB3LoaA==}
+    hasBin: true
 
   '@onecli-sh/sdk@2.2.1':
     resolution: {integrity: sha512-q2mCW4ZsARlLEoTxz/P0NQ4MiCh7Z2n28pxkSc7srS+tozyw40PdTnWYW7NI8hfSYplZTx5856Adq1iPi4KN3Q==}
@@ -2113,6 +2120,8 @@ snapshots:
     transitivePeerDependencies:
       - debug
       - supports-color
+
+  '@nanoco/nanoclaw-dashboard@0.3.0': {}
 
   '@onecli-sh/sdk@2.2.1': {}
 
