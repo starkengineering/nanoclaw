@@ -602,3 +602,48 @@ describe('ask_user_question / send_card — thread of the chat being answered', 
     expect(await sendBoth()).toEqual(['T-bound', 'T-bound']);
   });
 });
+
+
+describe('ask_user_question — to: a named chat (Stark patch 0002)', () => {
+  function seedDestination(name: string, type: 'channel' | 'agent', platformId: string | null, agentGroupId: string | null) {
+    getInboundDb()
+      .prepare(
+        `INSERT INTO destinations (name, display_name, type, channel_type, platform_id, agent_group_id)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      )
+      .run(name, name, type, type === 'channel' ? 'teams' : null, platformId, agentGroupId);
+  }
+
+  it('posts the card in the named chat, as a new post, from a session with no conversation', async () => {
+    seedDestination('tier-1', 'channel', '19:abc@thread.tacv2', null);
+    const pending = askUserQuestion.handler({
+      title: 'TEST alert',
+      question: 'Acknowledge?',
+      options: ['Acknowledge'],
+      timeout: 10,
+      to: 'tier-1',
+    });
+    while (getUndeliveredMessages().length < 1) await new Promise((r) => setTimeout(r, 10));
+    const card = getUndeliveredMessages()[0];
+    expect(card.channel_type).toBe('teams');
+    expect(card.platform_id).toBe('19:abc@thread.tacv2');
+    expect(card.thread_id).toBeNull();
+    answerQuestion(JSON.parse(card.content).questionId, card.thread_id);
+    expect((await pending).content[0].text).toBe('yes');
+  });
+
+  it('refuses an unknown destination without posting anything', async () => {
+    const result = await askUserQuestion.handler({ title: 'T', question: 'Q?', options: ['a'], timeout: 1, to: 'nope' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('Unknown destination "nope"');
+    expect(getUndeliveredMessages()).toHaveLength(0);
+  });
+
+  it('refuses an agent destination without posting anything', async () => {
+    seedDestination('peer', 'agent', null, 'ag-peer');
+    const result = await askUserQuestion.handler({ title: 'T', question: 'Q?', options: ['a'], timeout: 1, to: 'peer' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('is an agent, not a chat');
+    expect(getUndeliveredMessages()).toHaveLength(0);
+  });
+});
