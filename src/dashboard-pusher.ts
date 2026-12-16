@@ -89,6 +89,7 @@ export const DASHBOARD_COMMANDS: ReadonlySet<string> = new Set([
   'tasks-pause',
   'tasks-resume',
   'tasks-run',
+  'tasks-delete',
 ]);
 
 /**

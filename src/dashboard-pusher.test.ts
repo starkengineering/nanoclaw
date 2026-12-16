@@ -304,6 +304,7 @@ describe('dashboard task commands (Stark fork)', () => {
 
   it('allows only the task commands the Tasks page needs', () => {
     expect([...DASHBOARD_COMMANDS].sort()).toEqual([
+      'tasks-delete',
       'tasks-get',
       'tasks-list',
       'tasks-pause',

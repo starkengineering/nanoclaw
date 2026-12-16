@@ -18,8 +18,8 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0
       '@nanoco/nanoclaw-dashboard':
-        specifier: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.3/nanoco-nanoclaw-dashboard-0.3.0-stark.3.tgz
-        version: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.3/nanoco-nanoclaw-dashboard-0.3.0-stark.3.tgz
+        specifier: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.4/nanoco-nanoclaw-dashboard-0.3.0-stark.4.tgz
+        version: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.4/nanoco-nanoclaw-dashboard-0.3.0-stark.4.tgz
       '@onecli-sh/sdk':
         specifier: 2.2.1
         version: 2.2.1
@@ -358,9 +358,9 @@ packages:
     resolution: {integrity: sha512-eXTSP40ycTlmT3OEGkTrtFXR6g5L2jBszVXGYFpiV6F2eVVwTuL0iCiA81j7XdEM1FhpN7lmmgVs0cpYkkK2og==}
     engines: {node: '>=22.12.0'}
 
-  '@nanoco/nanoclaw-dashboard@https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.3/nanoco-nanoclaw-dashboard-0.3.0-stark.3.tgz':
-    resolution: {integrity: sha512-4VvUP13Wg1s6feFsvKhfgmm1TMKBk0VBm2m8tV/PBQt3kFn0gn8aT5GflMhmfQtRDobaDTucr83nozjRIEaQpw==, tarball: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.3/nanoco-nanoclaw-dashboard-0.3.0-stark.3.tgz}
-    version: 0.3.0-stark.3
+  '@nanoco/nanoclaw-dashboard@https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.4/nanoco-nanoclaw-dashboard-0.3.0-stark.4.tgz':
+    resolution: {integrity: sha512-0cBs8n2/ZccJ5aL7QrkQkZ/pb2DVlJEGOc4J0j0E9CVBqzWc+aWIkjGC4/GNNB8gXFIzSeMbA2TVtCqtalLDfw==, tarball: https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.4/nanoco-nanoclaw-dashboard-0.3.0-stark.4.tgz}
+    version: 0.3.0-stark.4
     hasBin: true
 
   '@onecli-sh/sdk@2.2.1':
@@ -2126,7 +2126,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@nanoco/nanoclaw-dashboard@https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.3/nanoco-nanoclaw-dashboard-0.3.0-stark.3.tgz':
+  '@nanoco/nanoclaw-dashboard@https://github.com/starkengineering/nanoclaw-dashboard/releases/download/v0.3.0-stark.4/nanoco-nanoclaw-dashboard-0.3.0-stark.4.tgz':
     dependencies:
       cronstrue: 3.67.0
 
